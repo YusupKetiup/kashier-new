@@ -1,5 +1,6 @@
 package org.chevalierlabsas.kashier
 
+import org.chevalierlabsas.kashier.core.Platform
 import platform.UIKit.UIDevice
 
 class IOSPlatform: Platform {
