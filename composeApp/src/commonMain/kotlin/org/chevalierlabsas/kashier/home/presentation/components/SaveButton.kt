@@ -1,5 +1,7 @@
 package org.chevalierlabsas.kashier.home.presentation.components
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -14,8 +16,9 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SaveButton(
-    modifier: Modifier = Modifier,
-    onSave: () -> Unit
+    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+    onSave: () -> Nothing = { TODO("Save data.") },
+    enabled = state.selectedItems.isNotEmpty() && state.totalPrice > 0.00
 ) {
     Button(
         modifier = modifier,

@@ -9,36 +9,39 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 
 @Composable
 fun SectionDivider(
     title: String,
-    expanded: Boolean,
-    onToggle: () -> Unit
+    visible: Boolean,
+    onAction: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onToggle() }
-            .padding(vertical = 8.dp),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = title,
-            color = MaterialTheme.colorScheme.onSurface
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.titleMedium
         )
 
-        Spacer(modifier = Modifier.weight(1f))
-
-        Icon(
-            imageVector = if (expanded)
-                Icons.Default.KeyboardArrowUp
-            else
-                Icons.Default.KeyboardArrowDown,
-            contentDescription = null
-        )
+        IconButton(
+            onClick = {
+                // toggle visibility
+                onAction(!visible)
+            }
+        ) {
+            Icon(
+                imageVector = if (visible)
+                    Icons.Default.KeyboardArrowUp
+                else
+                    Icons.Default.KeyboardArrowDown,
+                contentDescription = null
+            )
+        }
     }
-
-    Divider(color = MaterialTheme.colorScheme.onBackground)
 }
